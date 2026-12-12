@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K=\\mathbb{Q}(i)$, and let $A$ range over the nonzero integral ideals of $\\mathbb{Z}[i]$.",
+      "id": "gaussian-integral-ideal-domain",
+      "lean_fragment": "  let primePowerWeight := fun (p e : ℕ) =>\n    if p = 2 then (-1 : ℤ) ^ e\n    else if p % 4 = 1 then ((e : ℤ) + 1) * (-1 : ℤ) ^ e\n    else if e % 2 = 0 then (-1 : ℤ) ^ (e / 2)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The absolute ideal norm is $N(A)=|\\mathbb{Z}[i]/A|$. The quantity $\\Omega(A)$ counts prime ideal factors of $A$ with multiplicity.",
+      "id": "absolute-norm-and-factor-multiplicity",
+      "lean_fragment": "  let primePowerWeight := fun (p e : ℕ) =>\n    if p = 2 then (-1 : ℤ) ^ e\n    else if p % 4 = 1 then ((e : ℤ) + 1) * (-1 : ℤ) ^ e\n    else if e % 2 = 0 then (-1 : ℤ) ^ (e / 2)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the unit ideal, $N(\\mathbb{Z}[i])=1$ and $\\Omega(\\mathbb{Z}[i])=0$.",
+      "id": "unit-ideal",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>\n      (-1 : ℤ) ^ n *\n        Finset.prod n.factorization.support (fun p => primePowerWeight p (n.factorization p)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every real $x\\ge 9$ satisfies",
+      "id": "all-real-cutoffs-from-nine",
+      "lean_fragment": "∀ x : ℝ, (9 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "id": "strict-signed-ideal-sum",
+      "lean_fragment": "0 < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>\n      (-1 : ℤ) ^ n *\n        Finset.prod n.factorization.support (fun p => primePowerWeight p (n.factorization p)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f26dd2b36748a8b3e34ca245aed3d46976dd53ca",
+  "reading": {
+    "en": {
+      "contribution": "The formal target groups nonzero integral ideals by their absolute norms. Gaussian prime splitting gives the signed weights for each prime power, and summing through the floor of the cutoff preserves the comparison for every real cutoff in the stated range.",
+      "credit": "Zhi-Wei Sun proposed this Gaussian claim as the first explicit case of his extended hypothesis. The cited preprint describes computation as motivation and gives the cutoff of nine.",
+      "motivation": "Sun extended a conjecture about the parity of integers and their prime factor counts to ideals in number fields. The Gaussian case asks whether equal parity between the ideal norm and the total prime ideal factor count gives a strict majority at every real cutoff from nine onward.",
+      "statement": "Let $K=\\mathbb{Q}(i)$, and let $A$ range over the nonzero integral ideals of $\\mathbb{Z}[i]$. Prove or disprove that every real $x\\ge 9$ satisfies\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "title": "Sun’s strict positivity conjecture for the Gaussian ideal sum"
+    },
+    "zh": {
+      "contribution": "形式化目标按绝对范数给非零整理想分组，依高斯整数环中有理素数的分解计算每个素数幂的带符号权重。把实截点向下取整后求和，保留原题对每个实截点的严格比较。",
+      "credit": "孙智伟在扩展假设的第一个显式情形中提出这一高斯数域猜想。所引预印本以计算为依据，并将该情形的起始截点明确写为九。",
+      "motivation": "孙智伟把有关整数及其素因子总数奇偶性的猜想推广到数域的理想。高斯数域的情形问的是，自九起的每个实截点以内，理想范数与素理想因子总数同奇偶的理想是否占严格多数。",
+      "statement": "设 $K=\\mathbb{Q}(i)$，令 $A$ 遍历 $\\mathbb{Z}[i]$ 的所有非零整理想。证明或否证以下命题。对每个实数 $x\\ge 9$，均有\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+      "title": "孙智伟关于高斯整理想交错和严格为正的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031914-E419-GaussianIdealAlternatingSumIsPositiveFromNine",
+  "review_scope": {
+    "boundary_cases": "The cutoff nine is included. Norm one contributes negative one from the unit ideal. An odd exponent at an inert prime gives zero because no such ideal factorization is possible.",
+    "correspondence": {
+      "conclusion": "The signed sum is strictly positive. Each ideal contributes the sign associated with the parity difference of its norm and its total prime ideal factor count.",
+      "correspondence": "The three prime splitting cases give the signed multiplicity count at each rational prime power. Independence across primes gives the product of these counts, multiplied by the norm parity sign.",
+      "definitions": "Nonzero integral ideals of the Gaussian integer ring are grouped by their absolute norm. The norm is the size of the quotient by the ideal, and the prime ideal factor count includes multiplicity.",
+      "hypotheses": "The Gaussian field is fixed and the cutoff is any real number at least nine. The integer norm bound is enforced by the closed interval ending at the natural floor of the cutoff.",
+      "reviewer": "site-review-7c0QmZM60GZJmG0EVnicKdW8Fnrg4l93ypd_xb52hQ8",
+      "scope": "The target is the complete Gaussian clause with its explicit lower cutoff. Sun also states eventual positivity for arbitrary algebraic number fields and a separate explicit case for the field generated by a square root of negative two.",
+      "source_statement": "The source is Zhi-Wei Sun’s On a Pair of Zeta Functions, preprint version thirteen, page eight. The first explicit field case of Hypothesis One dot Two states strict positivity for all cutoffs from nine in the Gaussian field."
+    },
+    "dependencies": "The correspondence uses unique factorization of nonzero integral ideals, absolute norm multiplicativity, the splitting of rational primes in the Gaussian field, and the floor identity for integer norms.",
+    "domains": "The cutoff ranges over real numbers. Lean sums over positive integer norms. The signed sum and its weights take integer values.",
+    "nonvacuity": "The cutoff nine satisfies the hypothesis and includes the unit ideal and the ramified prime ideal of norm two. The signed sum at that cutoff is one.",
+    "preparer": "site-publication-f26dd2b36748a8b3e34ca245aed3d46976dd53ca",
+    "reviewer": "site-review-7c0QmZM60GZJmG0EVnicKdW8Fnrg4l93ypd_xb52hQ8",
+    "source_sha256": "bfeffd33c0ce5f461a691479a3dbc0ba204a7d91741ae6bb3555b7c4c26d9485",
+    "target_digest": "5348f22c5916a62e515e8ea7eb3a9282550406ae6c4db7bc1d2009c221bf084b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, first explicit case of Hypothesis One dot Two, the Gaussian field.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the Gaussian case with the explicit cutoff on the basis of computation. The cited version leaves the endpoint of the Gaussian computation unspecified.",
+    "revision": "f26dd2b36748a8b3e34ca245aed3d46976dd53ca",
+    "sha256": "bfeffd33c0ce5f461a691479a3dbc0ba204a7d91741ae6bb3555b7c4c26d9485"
+  },
+  "source_digest": "bfeffd33c0ce5f461a691479a3dbc0ba204a7d91741ae6bb3555b7c4c26d9485",
+  "sources": {
+    "README.md": {
+      "sha256": "bfeffd33c0ce5f461a691479a3dbc0ba204a7d91741ae6bb3555b7c4c26d9485"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primePowerWeight := fun (p e : ℕ) =>\n    if p = 2 then (-1 : ℤ) ^ e\n    else if p % 4 = 1 then ((e : ℤ) + 1) * (-1 : ℤ) ^ e\n    else if e % 2 = 0 then (-1 : ℤ) ^ (e / 2)\n    else 0\n  ∀ x : ℝ, (9 : ℝ) ≤ x →\n    0 < Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>\n      (-1 : ℤ) ^ n *\n        Finset.prod n.factorization.support (fun p => primePowerWeight p (n.factorization p)))\n",
+    "state": "preparing",
+    "target_digest": "5348f22c5916a62e515e8ea7eb3a9282550406ae6c4db7bc1d2009c221bf084b"
+  },
+  "target_id": "proposition"
+}
