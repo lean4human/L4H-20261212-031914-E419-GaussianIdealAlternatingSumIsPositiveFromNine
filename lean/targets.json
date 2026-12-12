@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031914-E419-GaussianIdealAlternatingSumIsPositiveFromNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K=\\mathbb{Q}(i)$, and let $A$ range over the nonzero integral ideals of $\\mathbb{Z}[i]$. Prove or disprove that every real $x\\ge 9$ satisfies\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+          "title": "Sun’s strict positivity conjecture for the Gaussian ideal sum",
+          "value": "The conjecture asks whether the parity of the norm agrees with the parity of the prime ideal factor count more often than it differs, at every real cutoff from nine onward in the Gaussian field."
+        },
+        "zh": {
+          "statement": "设 $K=\\mathbb{Q}(i)$，令 $A$ 遍历 $\\mathbb{Z}[i]$ 的所有非零整理想。证明或否证以下命题。对每个实数 $x\\ge 9$，均有\n\n$$\nS_K(x)=\\sum_{\\substack{A\\ne (0)\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)}>0.\n$$",
+          "title": "孙智伟关于高斯整理想交错和严格为正的猜想",
+          "value": "猜想问的是，在高斯数域中，对每个从九起的实截点，理想范数与素理想因子总数同奇偶的情形是否总比异奇偶的情形多。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight, first explicit case of Hypothesis One dot Two, the Gaussian field.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the Gaussian case with the explicit cutoff on the basis of computation. The cited version leaves the endpoint of the Gaussian computation unspecified.",
+        "revision": "f26dd2b36748a8b3e34ca245aed3d46976dd53ca",
+        "sha256": "bfeffd33c0ce5f461a691479a3dbc0ba204a7d91741ae6bb3555b7c4c26d9485"
+      },
+      "state": "preparing",
+      "target_digest": "5348f22c5916a62e515e8ea7eb3a9282550406ae6c4db7bc1d2009c221bf084b"
+    }
+  }
 }
